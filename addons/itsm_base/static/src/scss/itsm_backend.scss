@@ -1,0 +1,336 @@
+
+/* ==========================================================
+   ITSM PLATFORM — BACKEND DESIGN SYSTEM
+   Light premium interface — Odoo 19
+   ========================================================== */
+
+.o_web_client {
+    background: #F4F6FA;
+    color: #475467;
+
+    --itsm-primary: #5146A5;
+    --itsm-primary-hover: #43388F;
+    --itsm-turquoise: #159C9A;
+    --itsm-heading: #17243A;
+    --itsm-text: #475467;
+    --itsm-muted: #8993A4;
+    --itsm-border: #E2E7F0;
+    --itsm-surface: #FFFFFF;
+    --itsm-background: #F4F6FA;
+}
+
+/* ----------------------------------------------------------
+   NAVIGATION
+   ---------------------------------------------------------- */
+
+.o_web_client .o_main_navbar {
+    background: #FFFFFF !important;
+    border-bottom: 1px solid #E8ECF3 !important;
+    box-shadow: 0 2px 8px rgba(23, 36, 58, 0.035);
+    color: #17243A !important;
+}
+
+.o_web_client .o_main_navbar .o_menu_brand,
+.o_web_client .o_main_navbar .o_nav_entry,
+.o_web_client .o_main_navbar button {
+    color: #344054 !important;
+}
+
+.o_web_client .o_main_navbar .o_nav_entry:hover,
+.o_web_client .o_main_navbar button:hover {
+    background: #F3F1FB !important;
+    color: #5146A5 !important;
+}
+
+/* ----------------------------------------------------------
+   GLOBAL BACKGROUND
+   ---------------------------------------------------------- */
+
+.o_web_client .o_action_manager,
+.o_web_client .o_content {
+    background: #F4F6FA;
+}
+
+.o_web_client .o_control_panel {
+    background: #FFFFFF;
+    border-bottom: 1px solid #E8ECF3;
+    padding: 14px 22px;
+}
+
+/* ----------------------------------------------------------
+   BUTTONS
+   ---------------------------------------------------------- */
+
+.o_web_client .btn-primary {
+    background: #5146A5 !important;
+    border-color: #5146A5 !important;
+    color: #FFFFFF !important;
+    border-radius: 8px !important;
+    font-weight: 600;
+    padding: 8px 16px;
+    box-shadow: 0 2px 5px rgba(81, 70, 165, 0.14);
+    transition: all 0.18s ease;
+}
+
+.o_web_client .btn-primary:hover {
+    background: #43388F !important;
+    border-color: #43388F !important;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(81, 70, 165, 0.18);
+}
+
+.o_web_client .btn-secondary {
+    background: #FFFFFF !important;
+    border: 1px solid #DCE2EC !important;
+    color: #475467 !important;
+    border-radius: 8px !important;
+    font-weight: 500;
+}
+
+.o_web_client .btn-secondary:hover {
+    background: #F7F8FC !important;
+    border-color: #C8CDE0 !important;
+}
+
+/* ----------------------------------------------------------
+   FORM SHEET
+   ---------------------------------------------------------- */
+
+.o_web_client .o_form_view {
+    background: #F4F6FA;
+}
+
+.o_web_client .o_form_view .o_form_sheet_bg {
+    background: #F4F6FA;
+    padding: 22px 28px;
+}
+
+.o_web_client .o_form_view .o_form_sheet {
+    background: #FFFFFF;
+    border: 1px solid #E6EAF1;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(23, 36, 58, 0.045);
+    padding: 28px 32px;
+    max-width: 1180px;
+}
+
+.o_web_client .o_form_view .o_group {
+    margin-bottom: 16px;
+}
+
+.o_web_client .o_form_view .o_group .o_horizontal_separator {
+    color: #17243A;
+    font-weight: 700;
+}
+
+/* ----------------------------------------------------------
+   FORM LABELS
+   ---------------------------------------------------------- */
+
+.o_web_client .o_form_view .o_form_label,
+.o_web_client .o_form_view .o_group .o_form_label {
+    color: #344054;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.o_web_client .o_form_view .o_required_modifier .o_form_label:after {
+    color: #E35D6A;
+}
+
+/* ----------------------------------------------------------
+   INPUT FIELDS — VISIBLE BORDERS
+   ---------------------------------------------------------- */
+
+.o_web_client .o_form_view .o_field_widget:not(.o_readonly_modifier) input.o_input,
+.o_web_client .o_form_view .o_field_widget:not(.o_readonly_modifier) textarea,
+.o_web_client .o_form_view .o_field_widget:not(.o_readonly_modifier) select,
+.o_web_client .o_form_view .o_field_widget:not(.o_readonly_modifier) .o_input {
+    background: #FFFFFF !important;
+    border: 1px solid #CDD5E1 !important;
+    border-radius: 8px !important;
+    color: #17243A !important;
+    min-height: 40px;
+    padding: 9px 12px;
+    box-shadow: none !important;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.o_web_client .o_form_view .o_field_widget:not(.o_readonly_modifier) textarea {
+    min-height: 112px;
+    resize: vertical;
+}
+
+.o_web_client .o_form_view .o_field_widget:not(.o_readonly_modifier) input.o_input:focus,
+.o_web_client .o_form_view .o_field_widget:not(.o_readonly_modifier) textarea:focus,
+.o_web_client .o_form_view .o_field_widget:not(.o_readonly_modifier) select:focus,
+.o_web_client .o_form_view .o_field_widget:not(.o_readonly_modifier) .o_input:focus {
+    border-color: #5146A5 !important;
+    box-shadow: 0 0 0 3px rgba(81, 70, 165, 0.11) !important;
+    outline: none !important;
+}
+
+/* Placeholder */
+
+.o_web_client .o_form_view input::placeholder,
+.o_web_client .o_form_view textarea::placeholder {
+    color: #A0A8B7;
+    opacity: 1;
+}
+
+/* Read-only values */
+
+.o_web_client .o_form_view .o_field_widget.o_readonly_modifier {
+    color: #475467;
+}
+
+/* ----------------------------------------------------------
+   MANY2MANY TAGS
+   ---------------------------------------------------------- */
+
+.o_web_client .o_form_view .o_field_many2many_tags .o_tag,
+.o_web_client .o_form_view .o_field_many2many_tags .badge {
+    background: #F0EEFA !important;
+    border: 1px solid #E0DCF5 !important;
+    border-radius: 6px !important;
+    color: #5146A5 !important;
+    font-weight: 600;
+    padding: 5px 9px;
+}
+
+.o_web_client .o_form_view .o_field_many2many_tags {
+    min-height: 40px;
+}
+
+/* ----------------------------------------------------------
+   NOTEBOOK / TABS
+   ---------------------------------------------------------- */
+
+.o_web_client .o_form_view .o_notebook {
+    margin-top: 24px;
+}
+
+.o_web_client .o_form_view .o_notebook .nav-tabs {
+    border-bottom: 1px solid #E5E9F2;
+}
+
+.o_web_client .o_form_view .o_notebook .nav-link {
+    color: #667085;
+    font-weight: 600;
+    padding: 11px 16px;
+    border: none;
+    border-bottom: 2px solid transparent;
+}
+
+.o_web_client .o_form_view .o_notebook .nav-link:hover {
+    color: #5146A5;
+}
+
+.o_web_client .o_form_view .o_notebook .nav-link.active {
+    color: #5146A5 !important;
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 2px solid #5146A5 !important;
+}
+
+/* ----------------------------------------------------------
+   LIST VIEWS
+   ---------------------------------------------------------- */
+
+.o_web_client .o_list_view {
+    background: #FFFFFF;
+}
+
+.o_web_client .o_list_view .o_list_table {
+    background: #FFFFFF;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.o_web_client .o_list_view .o_list_table thead th {
+    background: #F7F8FC;
+    color: #475467;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.035em;
+    border-bottom: 1px solid #E5E9F2;
+    padding: 13px 12px;
+}
+
+.o_web_client .o_list_view .o_list_table tbody td {
+    border-bottom: 1px solid #EEF0F5;
+    padding: 13px 12px;
+    color: #344054;
+}
+
+.o_web_client .o_list_view .o_list_table tbody tr:hover {
+    background: #F8F7FC;
+}
+
+/* ----------------------------------------------------------
+   KANBAN
+   ---------------------------------------------------------- */
+
+.o_web_client .o_kanban_view {
+    background: #F4F6FA;
+}
+
+.o_web_client .o_kanban_view .o_kanban_record {
+    border: 1px solid #E6EAF1;
+    border-radius: 12px;
+    box-shadow: 0 2px 9px rgba(23, 36, 58, 0.035);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.o_web_client .o_kanban_view .o_kanban_record:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(23, 36, 58, 0.075);
+}
+
+/* ----------------------------------------------------------
+   SEARCH BAR
+   ---------------------------------------------------------- */
+
+.o_web_client .o_searchview {
+    background: #FFFFFF;
+    border: 1px solid #DCE2EC;
+    border-radius: 8px;
+}
+
+.o_web_client .o_searchview:focus-within {
+    border-color: #5146A5;
+    box-shadow: 0 0 0 3px rgba(81, 70, 165, 0.09);
+}
+
+/* ----------------------------------------------------------
+   EMPTY STATES
+   ---------------------------------------------------------- */
+
+.o_web_client .o_view_nocontent {
+    color: #667085;
+}
+
+.o_web_client .o_view_nocontent .o_nocontent_help {
+    color: #667085;
+}
+
+/* ----------------------------------------------------------
+   RESPONSIVE
+   ---------------------------------------------------------- */
+
+@media (max-width: 768px) {
+    .o_web_client .o_form_view .o_form_sheet_bg {
+        padding: 10px;
+    }
+
+    .o_web_client .o_form_view .o_form_sheet {
+        padding: 18px 16px;
+        border-radius: 10px;
+    }
+
+    .o_web_client .o_control_panel {
+        padding: 10px 12px;
+    }
+}

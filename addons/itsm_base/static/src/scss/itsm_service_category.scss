@@ -1,0 +1,160 @@
+
+/* ================================================================
+   ITSM — SERVICE CATALOG
+   Premium hierarchical list — Odoo 19
+   ================================================================ */
+
+.o_itsm_service_category_list {
+
+    background: #F6F7FB;
+    padding: 18px;
+
+    .o_list_renderer {
+        background: transparent;
+        border: 0;
+    }
+
+    .o_list_table {
+        width: 100%;
+        border-collapse: separate !important;
+        border-spacing: 0 7px !important;
+        background: transparent;
+        font-size: 13px;
+
+        thead {
+            background: transparent;
+
+            th {
+                background: #F6F7FB !important;
+                color: #8993A4 !important;
+                font-size: 10px;
+                font-weight: 800 !important;
+                text-transform: uppercase;
+                letter-spacing: 0.8px;
+                padding: 14px 16px !important;
+                border: 0 !important;
+                white-space: nowrap;
+            }
+        }
+
+        tbody {
+
+            tr.o_data_row {
+                background: #FFFFFF;
+                box-shadow: 0 2px 8px rgba(23, 36, 58, 0.035);
+                transition: background 0.2s ease,
+                            box-shadow 0.2s ease;
+
+                td {
+                    background: #FFFFFF !important;
+                    color: #465166;
+                    padding: 17px 16px !important;
+                    border-top: 1px solid #E9ECF3 !important;
+                    border-bottom: 1px solid #E9ECF3 !important;
+                    vertical-align: middle;
+                }
+
+                td:first-child {
+                    border-left: 1px solid #E9ECF3 !important;
+                    border-radius: 10px 0 0 10px;
+                    color: #5146A5;
+                    font-weight: 700;
+                }
+
+                td:last-child {
+                    border-right: 1px solid #E9ECF3 !important;
+                    border-radius: 0 10px 10px 0;
+                }
+
+                &:hover {
+                    background: #FFFFFF;
+                    box-shadow: 0 5px 16px rgba(23, 36, 58, 0.08);
+
+                    td {
+                        background: #FCFCFF !important;
+                    }
+                }
+
+                &:focus-within {
+                    box-shadow: 0 0 0 2px rgba(81, 70, 165, 0.12);
+                }
+            }
+
+            td[name="name"] {
+                color: #17243A;
+                font-weight: 700;
+            }
+
+            td[name="code"] {
+                color: #5146A5;
+                font-weight: 700;
+                letter-spacing: 0.3px;
+            }
+
+            td[name="parent_id"] {
+                color: #778196;
+            }
+
+            td[name="team_id"] {
+                color: #159C9A;
+                font-weight: 600;
+            }
+        }
+    }
+
+    .o_list_button {
+        color: #5146A5;
+    }
+
+    .o_pager {
+        padding: 14px 4px;
+        color: #8993A4;
+    }
+}
+
+/* Toolbar */
+
+.o_itsm_service_category_list {
+
+    .o_control_panel {
+        background: #FFFFFF;
+        border: 1px solid #E9ECF3;
+        border-radius: 14px;
+        padding: 14px 18px;
+        margin-bottom: 16px;
+        box-shadow: 0 3px 12px rgba(23, 36, 58, 0.035);
+    }
+
+    .btn-primary {
+        background: #5146A5 !important;
+        border-color: #5146A5 !important;
+        border-radius: 8px !important;
+        font-weight: 600;
+
+        &:hover {
+            background: #42378F !important;
+            border-color: #42378F !important;
+        }
+    }
+
+    .o_searchview {
+        border-radius: 8px;
+    }
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+    .o_itsm_service_category_list {
+        padding: 10px;
+
+        .o_list_table {
+            font-size: 12px;
+
+            thead th,
+            tbody td {
+                padding: 12px 10px !important;
+            }
+        }
+    }
+}

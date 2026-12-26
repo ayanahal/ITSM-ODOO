@@ -1,0 +1,386 @@
+
+/* =========================================================
+   ITSM — SUPPORT TEAMS
+   Premium Kanban Cards — Odoo 19
+   ========================================================= */
+
+/* GRILLE */
+
+.o_itsm_support_team_kanban.o_kanban_renderer,
+.o_itsm_support_team_kanban .o_kanban_renderer {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 22px !important;
+    padding: 22px !important;
+    align-items: stretch !important;
+}
+
+/* CONTENEUR ODOO */
+
+.o_itsm_support_team_kanban .o_kanban_record {
+    display: flex !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+/* DERNIÈRE CARTE */
+
+.o_itsm_support_team_kanban.o_kanban_renderer > .o_kanban_record:last-child:nth-child(3n+1),
+.o_itsm_support_team_kanban .o_kanban_renderer > .o_kanban_record:last-child:nth-child(3n+1) {
+    grid-column: 1 / -1 !important;
+    justify-self: center !important;
+    width: calc((100% - 44px) / 3) !important;
+}
+
+/* CARTE PRINCIPALE */
+
+.o_itsm_support_team_kanban .o_itsm_team_card_shell {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    min-height: 330px;
+    height: 100%;
+    padding: 20px;
+    overflow: hidden;
+
+    background: #FFFFFF;
+    border: 1px solid #E5E9F2;
+    border-radius: 18px;
+
+    box-shadow:
+        0 3px 8px rgba(23, 36, 58, 0.025),
+        0 10px 28px rgba(23, 36, 58, 0.045);
+
+    transition:
+        transform 0.22s ease,
+        box-shadow 0.22s ease,
+        border-color 0.22s ease;
+}
+
+.o_itsm_support_team_kanban .o_itsm_team_card_shell:hover {
+    transform: translateY(-4px);
+    border-color: #D5D0F1;
+    box-shadow: 0 14px 32px rgba(81, 70, 165, 0.11);
+}
+
+/* EN-TÊTE */
+
+.o_itsm_support_team_kanban .o_itsm_team_card_top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #EEF0F5;
+}
+
+.o_itsm_support_team_kanban .o_itsm_team_identity {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+}
+
+.o_itsm_support_team_kanban .o_itsm_team_icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+
+    color: #5146A5;
+    background: #F0EEFA;
+    border: 1px solid #E6E1FA;
+    border-radius: 14px;
+
+    font-size: 20px;
+}
+
+.o_itsm_support_team_kanban .o_itsm_team_heading {
+    min-width: 0;
+}
+
+.o_itsm_support_team_kanban .o_itsm_team_name {
+    color: #17243A;
+    font-size: 17px;
+    font-weight: 750;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.o_itsm_support_team_kanban .o_itsm_team_code {
+    margin-top: 5px;
+    color: #8993A4;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+}
+
+/* STATUT */
+
+.o_itsm_support_team_kanban .o_itsm_team_status {
+    flex-shrink: 0;
+}
+
+.o_itsm_support_team_kanban .o_itsm_badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 10px;
+    border-radius: 30px;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.o_itsm_support_team_kanban .o_itsm_badge_success {
+    color: #087F65;
+    background: #E8F7F1;
+    border: 1px solid #CDEEE1;
+}
+
+.o_itsm_support_team_kanban .o_itsm_badge_danger {
+    color: #B54755;
+    background: #FFF0F1;
+    border: 1px solid #F7D9DC;
+}
+
+/* RESPONSABLE */
+
+.o_itsm_support_team_kanban .o_itsm_team_manager {
+    margin-top: 17px;
+    padding: 13px 14px;
+    background: #F8F9FC;
+    border: 1px solid #EEF0F5;
+    border-radius: 12px;
+}
+
+.o_itsm_support_team_kanban .o_itsm_team_label,
+.o_itsm_support_team_kanban .o_itsm_team_description_label {
+    color: #8993A4;
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 0.075em;
+}
+
+.o_itsm_support_team_kanban .o_itsm_team_label i {
+    margin-right: 6px;
+    color: #5146A5;
+    font-size: 13px;
+}
+
+.o_itsm_support_team_kanban .o_itsm_team_manager_value {
+    margin-top: 7px;
+    color: #17243A;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+/* DESCRIPTION */
+
+.o_itsm_support_team_kanban .o_itsm_team_description {
+    margin-top: 17px;
+}
+
+.o_itsm_support_team_kanban .o_itsm_team_description_text {
+    margin-top: 7px;
+    color: #667085;
+    font-size: 12px;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+}
+
+/* VALEURS VIDES */
+
+.o_itsm_support_team_kanban .o_itsm_team_empty {
+    color: #98A2B3;
+    font-size: 11px;
+    font-style: italic;
+    font-weight: 400;
+}
+
+/* INDICATEURS */
+
+.o_itsm_support_team_kanban .o_itsm_team_metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 17px;
+}
+
+.o_itsm_support_team_kanban .o_itsm_team_metric {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    padding: 11px;
+    background: #FFFFFF;
+    border: 1px solid #E9ECF3;
+    border-radius: 12px;
+}
+
+.o_itsm_support_team_kanban .o_itsm_team_metric_icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    color: #5146A5;
+    background: #F0EEFA;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+.o_itsm_support_team_kanban .o_itsm_metric_contact {
+    color: #087F7B;
+    background: #E8F7F5;
+}
+
+.o_itsm_support_team_kanban .o_itsm_team_metric_content {
+    min-width: 0;
+}
+
+.o_itsm_support_team_kanban .o_itsm_team_metric_value {
+    color: #17243A;
+    font-size: 12px;
+    font-weight: 750;
+    overflow-wrap: anywhere;
+}
+
+.o_itsm_support_team_kanban .o_itsm_team_metric_label {
+    margin-top: 3px;
+    color: #8993A4;
+    font-size: 10px;
+}
+
+/* COORDONNÉES */
+
+.o_itsm_support_team_kanban .o_itsm_team_contact {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 15px;
+    padding-top: 13px;
+    border-top: 1px solid #EEF0F5;
+}
+
+.o_itsm_support_team_kanban .o_itsm_team_contact_item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #475467;
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+.o_itsm_support_team_kanban .o_itsm_team_contact_item i {
+    width: 16px;
+    flex-shrink: 0;
+    color: #159C9A;
+}
+
+.o_itsm_support_team_kanban .o_itsm_team_contact_empty {
+    color: #98A2B3;
+    font-size: 11px;
+    font-style: italic;
+}
+
+/* PIED DE CARTE */
+
+.o_itsm_support_team_kanban .o_itsm_team_card_footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 17px;
+}
+
+.o_itsm_support_team_kanban .o_itsm_team_footer_label {
+    color: #98A2B3;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.o_itsm_support_team_kanban .o_itsm_team_open {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+
+    color: #5146A5;
+    background: #F1EFFB;
+    border: 1px solid #E5E0F8;
+    border-radius: 9px;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    transition: all 0.2s ease;
+}
+
+.o_itsm_support_team_kanban .o_itsm_team_open:hover {
+    color: #FFFFFF;
+    background: #5146A5;
+    border-color: #5146A5;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1100px) {
+    .o_itsm_support_team_kanban.o_kanban_renderer,
+    .o_itsm_support_team_kanban .o_kanban_renderer {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    .o_itsm_support_team_kanban.o_kanban_renderer > .o_kanban_record:last-child:nth-child(3n+1),
+    .o_itsm_support_team_kanban .o_kanban_renderer > .o_kanban_record:last-child:nth-child(3n+1) {
+        grid-column: auto !important;
+        width: 100% !important;
+    }
+
+    .o_itsm_support_team_kanban.o_kanban_renderer > .o_kanban_record:last-child:nth-child(2n+1),
+    .o_itsm_support_team_kanban .o_kanban_renderer > .o_kanban_record:last-child:nth-child(2n+1) {
+        grid-column: 1 / -1 !important;
+        justify-self: center !important;
+        width: calc((100% - 22px) / 2) !important;
+    }
+}
+
+@media (max-width: 650px) {
+    .o_itsm_support_team_kanban.o_kanban_renderer,
+    .o_itsm_support_team_kanban .o_kanban_renderer {
+        grid-template-columns: 1fr !important;
+        padding: 14px !important;
+        gap: 16px !important;
+    }
+
+    .o_itsm_support_team_kanban.o_kanban_renderer > .o_kanban_record,
+    .o_itsm_support_team_kanban .o_kanban_renderer > .o_kanban_record {
+        grid-column: auto !important;
+        width: 100% !important;
+    }
+
+    .o_itsm_support_team_kanban .o_itsm_team_card_shell {
+        padding: 18px;
+    }
+
+    .o_itsm_support_team_kanban .o_itsm_team_card_top {
+        flex-wrap: wrap;
+    }
+
+    .o_itsm_support_team_kanban .o_itsm_team_metrics {
+        grid-template-columns: 1fr;
+    }
+}

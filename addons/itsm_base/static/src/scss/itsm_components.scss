@@ -1,0 +1,291 @@
+
+/* =========================================================
+   ITSM DESIGN SYSTEM
+   Shared components — Odoo 19
+   ========================================================= */
+
+.o_web_client {
+
+    /* -----------------------------------------------------
+       PAGE LAYOUT
+       ----------------------------------------------------- */
+
+    .o_itsm_page {
+        min-height: 100%;
+        padding: 26px;
+        color: var(--itsm-text);
+        background: var(--itsm-background);
+    }
+
+    .o_itsm_page_header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin-bottom: 26px;
+    }
+
+    .o_itsm_page_title {
+        margin: 0;
+        color: var(--itsm-heading);
+        font-size: 25px;
+        font-weight: 750;
+        letter-spacing: -0.5px;
+        line-height: 1.3;
+    }
+
+    .o_itsm_page_subtitle {
+        margin-top: 7px;
+        color: var(--itsm-muted);
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    /* -----------------------------------------------------
+       CARDS
+       ----------------------------------------------------- */
+
+    .o_itsm_card {
+        padding: 21px;
+        border: 1px solid var(--itsm-border);
+        border-radius: var(--itsm-radius-lg);
+        background: var(--itsm-surface);
+        box-shadow: var(--itsm-shadow-card);
+        transition: box-shadow 180ms ease, transform 180ms ease,
+                    border-color 180ms ease;
+
+        &:hover {
+            box-shadow: var(--itsm-shadow-hover);
+        }
+    }
+
+    .o_itsm_card_title {
+        margin-bottom: 12px;
+        color: var(--itsm-heading);
+        font-size: 16px;
+        font-weight: 700;
+        line-height: 1.4;
+    }
+
+    /* -----------------------------------------------------
+       STATISTICS
+       ----------------------------------------------------- */
+
+    .o_itsm_stat_card {
+        @extend .o_itsm_card;
+
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .o_itsm_stat_value {
+        color: var(--itsm-heading);
+        font-size: 28px;
+        font-weight: 750;
+        line-height: 1.2;
+    }
+
+    .o_itsm_stat_label {
+        color: var(--itsm-muted);
+        font-size: 12px;
+        font-weight: 500;
+    }
+
+    /* -----------------------------------------------------
+       BADGES
+       ----------------------------------------------------- */
+
+    .o_itsm_badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 5px 10px;
+        border: 1px solid transparent;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 700;
+        line-height: 1.4;
+        white-space: nowrap;
+
+        &.o_itsm_badge_primary {
+            color: var(--itsm-primary);
+            background: var(--itsm-primary-light);
+        }
+
+        &.o_itsm_badge_success {
+            color: var(--itsm-success);
+            background: var(--itsm-success-light);
+        }
+
+        &.o_itsm_badge_warning {
+            color: var(--itsm-warning);
+            background: var(--itsm-warning-light);
+        }
+
+        &.o_itsm_badge_danger {
+            color: var(--itsm-danger);
+            background: var(--itsm-danger-light);
+        }
+    }
+
+    /* -----------------------------------------------------
+       BUTTONS
+       ----------------------------------------------------- */
+
+    .o_itsm_button_primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 9px 16px;
+        border: 1px solid var(--itsm-primary);
+        border-radius: var(--itsm-radius-sm);
+        color: #FFFFFF;
+        background: var(--itsm-primary);
+        font-size: 13px;
+        font-weight: 650;
+        transition: background 180ms ease, box-shadow 180ms ease,
+                    transform 180ms ease;
+
+        &:hover {
+            color: #FFFFFF;
+            background: var(--itsm-primary-hover);
+            box-shadow: 0 4px 12px rgba(81, 70, 165, 0.18);
+            transform: translateY(-1px);
+        }
+
+        &:focus {
+            outline: 3px solid rgba(81, 70, 165, 0.16);
+            outline-offset: 2px;
+        }
+    }
+
+    /* -----------------------------------------------------
+       FORM INTRODUCTION
+       ----------------------------------------------------- */
+
+    .o_itsm_form_intro {
+        position: relative;
+        overflow: hidden;
+        padding: 20px 22px;
+        margin-bottom: 22px;
+        border: 1px solid #E7E6F3;
+        border-radius: 15px;
+        background: linear-gradient(
+            110deg,
+            #F4F2FC 0%,
+            #F5F9FC 55%,
+            #EFF9F8 100%
+        );
+
+        &::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(
+                180deg,
+                #5146A5,
+                #159C9A
+            );
+        }
+    }
+
+    .o_itsm_form_overline {
+        display: block;
+        margin-bottom: 7px;
+        color: #5146A5;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 1.1px;
+        text-transform: uppercase;
+    }
+
+    .o_itsm_form_reference {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 10px;
+        padding: 5px 9px;
+        border: 1px solid #E5E2F3;
+        border-radius: 7px;
+        color: #5146A5;
+        background: rgba(255, 255, 255, 0.75);
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    .o_itsm_helper_text {
+        display: block;
+        margin-top: 6px;
+        color: #8993A4;
+        font-size: 11px;
+        line-height: 1.6;
+    }
+
+    /* -----------------------------------------------------
+       EMPTY STATES
+       ----------------------------------------------------- */
+
+    .o_itsm_empty_state {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        min-height: 150px;
+        padding: 25px 20px;
+        border: 1px dashed #DDE2EC;
+        border-radius: 14px;
+        background: #FAFBFD;
+        color: var(--itsm-muted);
+        text-align: center;
+
+        i {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            border-radius: 13px;
+            color: #5146A5;
+            background: #F0EEFA;
+            font-size: 18px;
+        }
+    }
+
+    /* -----------------------------------------------------
+       SECTIONS
+       ----------------------------------------------------- */
+
+    .o_itsm_section {
+        margin-bottom: 25px;
+    }
+
+    /* -----------------------------------------------------
+       RESPONSIVE
+       ----------------------------------------------------- */
+
+    @media (max-width: 767px) {
+        .o_itsm_page {
+            padding: 15px;
+        }
+
+        .o_itsm_page_title {
+            font-size: 21px;
+        }
+
+        .o_itsm_card {
+            padding: 16px;
+        }
+
+        .o_itsm_form_intro {
+            padding: 17px;
+        }
+    }
+}

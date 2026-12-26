@@ -1,0 +1,36 @@
+:root {
+    /* Couleurs principales */
+    --itsm-primary: #5146A5;
+    --itsm-primary-hover: #43388F;
+    --itsm-primary-light: #F0EEFA;
+
+    --itsm-turquoise: #159C9A;
+    --itsm-turquoise-light: #E7F6F5;
+
+    /* Couleurs générales */
+    --itsm-background: #F4F6FA;
+    --itsm-surface: #FFFFFF;
+    --itsm-heading: #17243A;
+    --itsm-text: #475467;
+    --itsm-muted: #8993A4;
+    --itsm-border: #E5E9F2;
+
+    /* États */
+    --itsm-success: #20966A;
+    --itsm-success-light: #E8F6EF;
+    --itsm-warning: #D99425;
+    --itsm-warning-light: #FFF5E4;
+    --itsm-danger: #D84B58;
+    --itsm-danger-light: #FDECEF;
+    --itsm-info: #3985CF;
+    --itsm-info-light: #EAF3FC;
+
+    /* Dimensions */
+    --itsm-radius-sm: 8px;
+    --itsm-radius-md: 12px;
+    --itsm-radius-lg: 18px;
+
+    /* Ombres */
+    --itsm-shadow-card: 0 4px 18px rgba(23, 36, 58, 0.06);
+    --itsm-shadow-hover: 0 8px 24px rgba(23, 36, 58, 0.10);
+}

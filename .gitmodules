@@ -1,0 +1,4 @@
+[submodule "addons/oca/helpdesk"]
+	path = addons/oca/helpdesk
+	url = https://github.com/OCA/helpdesk.git
+	branch = 19.0

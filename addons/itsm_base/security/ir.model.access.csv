@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_itsm_team_user,itsm.support.team.user,model_itsm_support_team,group_itsm_user,1,0,0,0
+access_itsm_team_agent,itsm.support.team.agent,model_itsm_support_team,group_itsm_agent,1,0,0,0
+access_itsm_team_manager,itsm.support.team.manager,model_itsm_support_team,group_itsm_manager,1,1,1,1
+access_itsm_category_user,itsm.service.category.user,model_itsm_service_category,group_itsm_user,1,0,0,0
+access_itsm_category_manager,itsm.service.category.manager,model_itsm_service_category,group_itsm_manager,1,1,1,1

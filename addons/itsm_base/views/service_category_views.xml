@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ========================================================= -->
+    <!-- LISTE : CATALOGUE DE SERVICES                              -->
+    <!-- ========================================================= -->
+
+    <record id="view_itsm_service_category_list" model="ir.ui.view">
+        <field name="name">itsm.service.category.list</field>
+        <field name="model">itsm.service.category</field>
+        <field name="arch" type="xml">
+            <list string="Catalogue de services"
+                  class="o_itsm_service_category_list"
+                  create="1"
+                  edit="1"
+                  delete="0"
+                  default_order="sequence, name">
+
+                <field name="sequence" string="Ordre"/>
+                <field name="name" string="Catégorie"/>
+                <field name="code" string="Référence"/>
+                <field name="parent_id" string="Catégorie parente"/>
+                <field name="team_id" string="Équipe responsable"/>
+                <field name="active"
+                       string="Statut"
+                       widget="boolean_toggle"/>
+
+            </list>
+        </field>
+    </record>
+
+
+    <!-- ========================================================= -->
+    <!-- FORMULAIRE : CATÉGORIE                                    -->
+    <!-- ========================================================= -->
+
+    <record id="view_itsm_service_category_form" model="ir.ui.view">
+        <field name="name">itsm.service.category.form</field>
+        <field name="model">itsm.service.category</field>
+        <field name="arch" type="xml">
+            <form string="Catégorie de service">
+
+                <sheet>
+
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name"
+                                   placeholder="Ex. Infrastructure"/>
+                        </h1>
+                    </div>
+
+                    <group>
+
+                        <group string="Identification">
+                            <field name="code"/>
+                            <field name="sequence"/>
+                            <field name="active"/>
+                        </group>
+
+                        <group string="Organisation">
+                            <field name="parent_id"/>
+                            <field name="team_id"/>
+                        </group>
+
+                    </group>
+
+                    <notebook>
+
+                        <page string="Description">
+                            <field name="description"
+                                   placeholder="Décrivez cette catégorie de service..."/>
+                        </page>
+
+                        <page string="Sous-catégories">
+                            <field name="child_ids">
+                                <list>
+                                    <field name="sequence"/>
+                                    <field name="name"/>
+                                    <field name="code"/>
+                                    <field name="team_id"/>
+                                    <field name="active"/>
+                                </list>
+                            </field>
+                        </page>
+
+                    </notebook>
+
+                </sheet>
+
+            </form>
+        </field>
+    </record>
+
+
+    <!-- ========================================================= -->
+    <!-- RECHERCHE ET FILTRES                                      -->
+    <!-- ========================================================= -->
+
+    <record id="view_itsm_service_category_search" model="ir.ui.view">
+        <field name="name">itsm.service.category.search</field>
+        <field name="model">itsm.service.category</field>
+        <field name="arch" type="xml">
+
+            <search string="Rechercher une catégorie">
+
+                <field name="name"/>
+                <field name="code"/>
+                <field name="parent_id"/>
+                <field name="team_id"/>
+
+                <separator/>
+
+                <filter name="active_categories"
+                        string="Actives"
+                        domain="[('active', '=', True)]"/>
+
+                <filter name="archived_categories"
+                        string="Archivées"
+                        domain="[('active', '=', False)]"/>
+
+                <filter name="main_categories"
+                        string="Catégories principales"
+                        domain="[('parent_id', '=', False)]"/>
+
+                <filter name="sub_categories"
+                        string="Sous-catégories"
+                        domain="[('parent_id', '!=', False)]"/>
+
+                <group>
+
+                    <filter name="group_parent"
+                            string="Catégorie parente"
+                            context="{'group_by': 'parent_id'}"/>
+
+                    <filter name="group_team"
+                            string="Équipe responsable"
+                            context="{'group_by': 'team_id'}"/>
+
+                    <filter name="group_active"
+                            string="Statut"
+                            context="{'group_by': 'active'}"/>
+
+                </group>
+
+            </search>
+
+        </field>
+    </record>
+
+
+    <!-- ========================================================= -->
+    <!-- ACTION : CATALOGUE DE SERVICES                            -->
+    <!-- ========================================================= -->
+
+    <record id="action_itsm_service_category" model="ir.actions.act_window">
+
+        <field name="name">Catalogue de services</field>
+        <field name="res_model">itsm.service.category</field>
+        <field name="view_mode">list,form</field>
+
+        <field name="search_view_id"
+               ref="view_itsm_service_category_search"/>
+
+        <field name="context">
+            {'search_default_active_categories': 1}
+        </field>
+
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Créez votre première catégorie de service.
+            </p>
+            <p>
+                Organisez les services informatiques
+                en catégories et sous-catégories.
+            </p>
+        </field>
+
+    </record>
+
+
+    <!-- ========================================================= -->
+    <!-- MENU                                                      -->
+    <!-- ========================================================= -->
+
+    <menuitem id="menu_itsm_service_category"
+              name="Catalogue de services"
+              parent="menu_itsm_configuration"
+              action="action_itsm_service_category"
+              sequence="20"/>
+
+</odoo>

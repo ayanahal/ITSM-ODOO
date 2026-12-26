@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- =====================================================
+             1. UTILISATEURS ITSM
+             ===================================================== -->
+
+        <record id="user_itsm_manager" model="res.users">
+            <field name="name">Responsable ITSM</field>
+            <field name="login">itsm.manager</field>
+            <field name="password">ITSM_Manager_2026!</field>
+            <field name="email">manager@itsm-demo.example.com</field>
+            <field name="group_ids" eval="[
+                Command.link(ref('base.group_user')),
+                Command.link(ref('itsm_base.group_itsm_user')),
+                Command.link(ref('itsm_base.group_itsm_agent')),
+                Command.link(ref('itsm_base.group_itsm_manager'))
+            ]"/>
+        </record>
+
+        <record id="user_itsm_agent_network" model="res.users">
+            <field name="name">Agent Support Réseau</field>
+            <field name="login">agent.reseau</field>
+            <field name="password">ITSM_Reseau_2026!</field>
+            <field name="email">reseau@itsm-demo.example.com</field>
+            <field name="group_ids" eval="[
+                Command.link(ref('base.group_user')),
+                Command.link(ref('itsm_base.group_itsm_user')),
+                Command.link(ref('itsm_base.group_itsm_agent'))
+            ]"/>
+        </record>
+
+        <record id="user_itsm_agent_system" model="res.users">
+            <field name="name">Agent Support Systèmes</field>
+            <field name="login">agent.systeme</field>
+            <field name="password">ITSM_Systeme_2026!</field>
+            <field name="email">systemes@itsm-demo.example.com</field>
+            <field name="group_ids" eval="[
+                Command.link(ref('base.group_user')),
+                Command.link(ref('itsm_base.group_itsm_user')),
+                Command.link(ref('itsm_base.group_itsm_agent'))
+            ]"/>
+        </record>
+
+        <record id="user_itsm_agent_dev" model="res.users">
+            <field name="name">Agent Support Développement</field>
+            <field name="login">agent.dev</field>
+            <field name="password">ITSM_Dev_2026!</field>
+            <field name="email">developpement@itsm-demo.example.com</field>
+            <field name="group_ids" eval="[
+                Command.link(ref('base.group_user')),
+                Command.link(ref('itsm_base.group_itsm_user')),
+                Command.link(ref('itsm_base.group_itsm_agent'))
+            ]"/>
+        </record>
+
+        <record id="user_itsm_demo" model="res.users">
+            <field name="name">Utilisateur Démonstration</field>
+            <field name="login">user.demo</field>
+            <field name="password">ITSM_User_2026!</field>
+            <field name="email">utilisateur@itsm-demo.example.com</field>
+            <field name="group_ids" eval="[
+                Command.link(ref('base.group_user')),
+                Command.link(ref('itsm_base.group_itsm_user'))
+            ]"/>
+        </record>
+
+
+        <!-- =====================================================
+             2. ÉQUIPES DE SUPPORT
+             ===================================================== -->
+
+        <record id="team_itsm_network" model="itsm.support.team">
+            <field name="name">Équipe Réseau</field>
+            <field name="code">SUP-NET</field>
+            <field name="description">
+                Équipe responsable de la gestion du réseau,
+                de la connectivité et des infrastructures réseau.
+            </field>
+            <field name="manager_id" ref="user_itsm_manager"/>
+            <field name="member_ids" eval="[
+                Command.link(ref('user_itsm_agent_network'))
+            ]"/>
+            <field name="email">support.reseau@itsm-demo.example.com</field>
+            <field name="active" eval="True"/>
+        </record>
+
+        <record id="team_itsm_system" model="itsm.support.team">
+            <field name="name">Équipe Systèmes</field>
+            <field name="code">SUP-SYS</field>
+            <field name="description">
+                Équipe responsable des serveurs, systèmes,
+                sauvegardes et infrastructures informatiques.
+            </field>
+            <field name="manager_id" ref="user_itsm_manager"/>
+            <field name="member_ids" eval="[
+                Command.link(ref('user_itsm_agent_system'))
+            ]"/>
+            <field name="email">support.systemes@itsm-demo.example.com</field>
+            <field name="active" eval="True"/>
+        </record>
+
+        <record id="team_itsm_development" model="itsm.support.team">
+            <field name="name">Équipe Développement</field>
+            <field name="code">SUP-DEV</field>
+            <field name="description">
+                Équipe responsable des applications,
+                logiciels et outils métiers de l'entreprise.
+            </field>
+            <field name="manager_id" ref="user_itsm_manager"/>
+            <field name="member_ids" eval="[
+                Command.link(ref('user_itsm_agent_dev'))
+            ]"/>
+            <field name="email">support.dev@itsm-demo.example.com</field>
+            <field name="active" eval="True"/>
+        </record>
+
+
+        <!-- =====================================================
+             3. CATÉGORIES PRINCIPALES DU CATALOGUE
+             ===================================================== -->
+
+        <record id="category_itsm_infrastructure" model="itsm.service.category">
+            <field name="name">Infrastructure informatique</field>
+            <field name="code">INFRA</field>
+            <field name="description">
+                Services liés aux infrastructures informatiques,
+                aux serveurs et aux ressources techniques.
+            </field>
+            <field name="sequence">10</field>
+            <field name="team_id" ref="team_itsm_system"/>
+            <field name="active" eval="True"/>
+        </record>
+
+        <record id="category_itsm_applications" model="itsm.service.category">
+            <field name="name">Applications et logiciels</field>
+            <field name="code">APPLI</field>
+            <field name="description">
+                Services liés aux applications professionnelles,
+                aux logiciels et aux outils métiers.
+            </field>
+            <field name="sequence">20</field>
+            <field name="team_id" ref="team_itsm_development"/>
+            <field name="active" eval="True"/>
+        </record>
+
+        <record id="category_itsm_network" model="itsm.service.category">
+            <field name="name">Réseaux et connectivité</field>
+            <field name="code">RESEAU</field>
+            <field name="description">
+                Services liés à la connectivité,
+                au réseau local et aux accès Internet.
+            </field>
+            <field name="sequence">30</field>
+            <field name="team_id" ref="team_itsm_network"/>
+            <field name="active" eval="True"/>
+        </record>
+
+
+        <!-- =====================================================
+             4. SOUS-CATÉGORIES
+             ===================================================== -->
+
+        <record id="category_itsm_servers" model="itsm.service.category">
+            <field name="name">Serveurs et virtualisation</field>
+            <field name="code">SERVEUR</field>
+            <field name="description">
+                Gestion des serveurs physiques et virtuels,
+                des machines virtuelles et de leurs ressources.
+            </field>
+            <field name="sequence">10</field>
+            <field name="parent_id" ref="category_itsm_infrastructure"/>
+            <field name="team_id" ref="team_itsm_system"/>
+            <field name="active" eval="True"/>
+        </record>
+
+        <record id="category_itsm_backup" model="itsm.service.category">
+            <field name="name">Sauvegarde et stockage</field>
+            <field name="code">BACKUP</field>
+            <field name="description">
+                Gestion des sauvegardes, de la restauration
+                et des solutions de stockage.
+            </field>
+            <field name="sequence">20</field>
+            <field name="parent_id" ref="category_itsm_infrastructure"/>
+            <field name="team_id" ref="team_itsm_system"/>
+            <field name="active" eval="True"/>
+        </record>
+
+        <record id="category_itsm_lan_wifi" model="itsm.service.category">
+            <field name="name">Réseau local et Wi-Fi</field>
+            <field name="code">LAN-WIFI</field>
+            <field name="description">
+                Gestion du réseau local, des connexions Wi-Fi,
+                des équipements réseau et de la connectivité.
+            </field>
+            <field name="sequence">10</field>
+            <field name="parent_id" ref="category_itsm_network"/>
+            <field name="team_id" ref="team_itsm_network"/>
+            <field name="active" eval="True"/>
+        </record>
+
+        <record id="category_itsm_business_apps" model="itsm.service.category">
+            <field name="name">Applications métier</field>
+            <field name="code">APP-METIER</field>
+            <field name="description">
+                Gestion des applications internes,
+                des outils métiers et de leurs fonctionnalités.
+            </field>
+            <field name="sequence">10</field>
+            <field name="parent_id" ref="category_itsm_applications"/>
+            <field name="team_id" ref="team_itsm_development"/>
+            <field name="active" eval="True"/>
+        </record>
+
+    </data>
+</odoo>

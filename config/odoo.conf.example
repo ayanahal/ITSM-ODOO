@@ -1,0 +1,9 @@
+[options]
+addons_path = /usr/lib/python3/dist-packages/odoo/addons,/mnt/extra-addons,/mnt/extra-addons/oca/helpdesk
+data_dir = /var/lib/odoo
+db_host = db
+db_port = 5432
+list_db = True
+admin_passwd = CHANGE_ME
+db_user = itsm_user
+db_password = CHANGE_ME

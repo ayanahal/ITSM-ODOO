@@ -1,0 +1,464 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ========================================================= -->
+    <!-- KANBAN : EQUIPES DE SUPPORT                               -->
+    <!-- ========================================================= -->
+
+    <record id="view_itsm_support_team_kanban" model="ir.ui.view">
+        <field name="name">itsm.support.team.kanban</field>
+        <field name="model">itsm.support.team</field>
+        <field name="arch" type="xml">
+            <kanban string="Équipes de support"
+                    class="o_itsm_support_team_kanban"
+                    create="true"
+                    edit="true"
+                    delete="false">
+
+                <field name="name"/>
+                <field name="code"/>
+                <field name="active"/>
+                <field name="email"/>
+                <field name="phone"/>
+                <field name="manager_id"/>
+                <field name="member_count"/>
+                <field name="description"/>
+
+                <templates>
+                    <t t-name="card" class="o_itsm_team_card">
+                        <div class="o_itsm_team_card_shell">
+
+                            <!-- En-tête -->
+                            <div class="o_itsm_team_card_top">
+                                <div class="o_itsm_team_identity">
+                                    <div class="o_itsm_team_icon">
+                                        <i class="fa fa-users"
+                                           title="Équipe de support"/>
+                                    </div>
+
+                                    <div class="o_itsm_team_heading">
+                                        <div class="o_itsm_team_name">
+                                            <field name="name"/>
+                                        </div>
+                                        <div class="o_itsm_team_code">
+                                            RÉFÉRENCE · <field name="code"/>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="o_itsm_team_status">
+                                    <t t-if="record.active.raw_value">
+                                        <span class="o_itsm_badge o_itsm_badge_success">
+                                            Active
+                                        </span>
+                                    </t>
+                                    <t t-else="">
+                                        <span class="o_itsm_badge o_itsm_badge_danger">
+                                            Archivée
+                                        </span>
+                                    </t>
+                                </div>
+                            </div>
+
+                            <!-- Responsable -->
+                            <div class="o_itsm_team_manager">
+                                <div class="o_itsm_team_label">
+                                    <i class="fa fa-user-circle-o"
+                                       title="Responsable"/>
+                                    RESPONSABLE DE L'ÉQUIPE
+                                </div>
+
+                                <div class="o_itsm_team_manager_value">
+                                    <t t-if="record.manager_id.raw_value">
+                                        <field name="manager_id"/>
+                                    </t>
+                                    <t t-else="">
+                                        <span class="o_itsm_team_empty">
+                                            Aucun responsable désigné
+                                        </span>
+                                    </t>
+                                </div>
+                            </div>
+
+                            <!-- Mission -->
+                            <div class="o_itsm_team_description">
+                                <div class="o_itsm_team_description_label">
+                                    MISSION DE L'ÉQUIPE
+                                </div>
+
+                                <div class="o_itsm_team_description_text">
+                                    <t t-if="record.description.raw_value">
+                                        <field name="description"/>
+                                    </t>
+                                    <t t-else="">
+                                        <span class="o_itsm_team_empty">
+                                            Aucune description renseignée.
+                                        </span>
+                                    </t>
+                                </div>
+                            </div>
+
+                            <!-- Indicateurs -->
+                            <div class="o_itsm_team_metrics">
+
+                                <div class="o_itsm_team_metric">
+                                    <div class="o_itsm_team_metric_icon">
+                                        <i class="fa fa-users"
+                                           title="Nombre de membres"/>
+                                    </div>
+
+                                    <div class="o_itsm_team_metric_content">
+                                        <div class="o_itsm_team_metric_value">
+                                            <field name="member_count"/>
+                                        </div>
+                                        <div class="o_itsm_team_metric_label">
+                                            Membres
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="o_itsm_team_metric">
+                                    <div class="o_itsm_team_metric_icon o_itsm_metric_contact">
+                                        <i class="fa fa-envelope"
+                                           title="Contact e-mail"/>
+                                    </div>
+
+                                    <div class="o_itsm_team_metric_content">
+                                        <div class="o_itsm_team_metric_value">
+                                            <t t-if="record.email.raw_value">
+                                                Disponible
+                                            </t>
+                                            <t t-else="">
+                                                Non renseigné
+                                            </t>
+                                        </div>
+                                        <div class="o_itsm_team_metric_label">
+                                            Contact e-mail
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <!-- Coordonnées -->
+                            <div class="o_itsm_team_contact">
+
+                                <t t-if="record.email.raw_value">
+                                    <div class="o_itsm_team_contact_item">
+                                        <i class="fa fa-envelope-o"
+                                           title="Adresse e-mail"/>
+                                        <field name="email"/>
+                                    </div>
+                                </t>
+
+                                <t t-if="record.phone.raw_value">
+                                    <div class="o_itsm_team_contact_item">
+                                        <i class="fa fa-phone"
+                                           title="Téléphone"/>
+                                        <field name="phone"/>
+                                    </div>
+                                </t>
+
+                                <t t-if="!record.email.raw_value &amp;&amp; !record.phone.raw_value">
+                                    <div class="o_itsm_team_contact_empty">
+                                        Aucune coordonnée renseignée
+                                    </div>
+                                </t>
+
+                            </div>
+
+                            <!-- Pied de carte -->
+                            <footer class="o_itsm_team_card_footer">
+                                <span class="o_itsm_team_footer_label">
+                                    Gestion des équipes
+                                </span>
+
+                                <button type="open"
+                                        class="o_itsm_team_open">
+                                    Voir la fiche
+                                    <i class="fa fa-arrow-right"
+                                       title="Ouvrir la fiche"/>
+                                </button>
+                            </footer>
+
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+
+    <!-- ========================================================= -->
+    <!-- LISTE : EQUIPES DE SUPPORT                                -->
+    <!-- ========================================================= -->
+
+    <record id="view_itsm_support_team_list" model="ir.ui.view">
+        <field name="name">itsm.support.team.list</field>
+        <field name="model">itsm.support.team</field>
+        <field name="arch" type="xml">
+            <list string="Équipes de support"
+                  create="true"
+                  edit="true"
+                  delete="false"
+                  decoration-muted="not active">
+
+                <field name="name"/>
+                <field name="code"/>
+                <field name="manager_id"/>
+                <field name="member_count"/>
+                <field name="email"/>
+                <field name="phone"/>
+                <field name="active" widget="boolean_toggle"/>
+
+            </list>
+        </field>
+    </record>
+
+
+    <!-- ========================================================= -->
+    <!-- FORMULAIRE : FICHE DETAILLEE                              -->
+    <!-- ========================================================= -->
+
+    <record id="view_itsm_support_team_form" model="ir.ui.view">
+        <field name="name">itsm.support.team.form</field>
+        <field name="model">itsm.support.team</field>
+        <field name="arch" type="xml">
+
+            <form string="Équipe de support"
+                  class="o_itsm_support_team_form"
+                  create="true"
+                  edit="true"
+                  delete="false">
+
+                <header>
+                    <button name="action_toggle_active"
+                            type="object"
+                            string="Archiver / Réactiver"
+                            class="btn-secondary"
+                            invisible="not id"/>
+                </header>
+
+                <sheet>
+
+                    <!-- IDENTITE -->
+                    <div class="o_itsm_form_intro">
+                        <div class="o_itsm_form_overline">
+                            IT SERVICE MANAGEMENT · ORGANISATION
+                        </div>
+
+                        <h1>
+                            <field name="name"
+                                   placeholder="Ex. : Support informatique"
+                                   required="1"/>
+                        </h1>
+
+                        <div class="o_itsm_form_reference">
+                            Référence :
+                            <field name="code"
+                                   placeholder="Ex. : SUP-IT"
+                                   required="1"/>
+                        </div>
+                    </div>
+
+                    <div class="o_itsm_section">
+                        <div class="o_itsm_card_title">
+                            Informations générales
+                        </div>
+
+                        <div class="o_itsm_helper_text">
+                            Informations d'identification et statut
+                            opérationnel de l'équipe.
+                        </div>
+
+                        <group>
+                            <group string="IDENTIFICATION">
+                                <field name="active"
+                                       widget="boolean_toggle"/>
+                            </group>
+
+                            <group string="RESPONSABILITÉ">
+                                <field name="manager_id"
+                                       options="{'no_create': True, 'no_quick_create': True}"/>
+                                <field name="member_count"
+                                       readonly="1"/>
+                            </group>
+                        </group>
+                    </div>
+
+                    <div class="o_itsm_section">
+                        <div class="o_itsm_card_title">
+                            Coordonnées de contact
+                        </div>
+
+                        <div class="o_itsm_helper_text">
+                            Coordonnées utilisées pour contacter
+                            directement l'équipe de support.
+                        </div>
+
+                        <group>
+                            <group>
+                                <field name="email"
+                                       placeholder="support@entreprise.ma"/>
+                            </group>
+                            <group>
+                                <field name="phone"
+                                       placeholder="+212 5XX XX XX XX"/>
+                            </group>
+                        </group>
+                    </div>
+
+                    <!-- ONGLETS -->
+                    <notebook>
+
+                        <page string="Membres de l'équipe">
+                            <div class="o_itsm_section">
+
+                                <div class="o_itsm_card_title">
+                                    Composition de l'équipe
+                                </div>
+
+                                <div class="o_itsm_helper_text">
+                                    Sélectionnez les utilisateurs internes
+                                    affectés à cette équipe de support.
+                                    Le nombre de membres est calculé
+                                    automatiquement.
+                                </div>
+
+                                <field name="member_ids"
+                                       widget="many2many_tags"
+                                       options="{'no_create': True, 'no_quick_create': True}"
+                                       placeholder="Ajouter des membres..."/>
+
+                            </div>
+                        </page>
+
+                        <page string="Mission et description">
+                            <div class="o_itsm_section">
+
+                                <div class="o_itsm_card_title">
+                                    Présentation de l'équipe
+                                </div>
+
+                                <div class="o_itsm_helper_text">
+                                    Définissez le périmètre, les responsabilités
+                                    et les missions opérationnelles de l'équipe.
+                                </div>
+
+                                <field name="description"
+                                       widget="text"
+                                       nolabel="1"
+                                       placeholder="Décrivez les missions, les responsabilités et le périmètre d'intervention de cette équipe..."/>
+
+                            </div>
+                        </page>
+
+                    </notebook>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+    <!-- ========================================================= -->
+    <!-- RECHERCHE ET FILTRES                                      -->
+    <!-- ========================================================= -->
+
+    <record id="view_itsm_support_team_search" model="ir.ui.view">
+        <field name="name">itsm.support.team.search</field>
+        <field name="model">itsm.support.team</field>
+        <field name="arch" type="xml">
+
+            <search string="Rechercher une équipe">
+
+                <field name="name"
+                       string="Nom de l'équipe"/>
+                <field name="code"/>
+                <field name="manager_id"/>
+                <field name="email"/>
+                <field name="phone"/>
+
+                <separator/>
+
+                <filter name="active"
+                        string="Équipes actives"
+                        domain="[('active', '=', True)]"/>
+
+                <filter name="archived"
+                        string="Équipes archivées"
+                        domain="[('active', '=', False)]"/>
+
+                <separator/>
+
+                <filter name="with_manager"
+                        string="Avec responsable"
+                        domain="[('manager_id', '!=', False)]"/>
+
+                <filter name="without_manager"
+                        string="Sans responsable"
+                        domain="[('manager_id', '=', False)]"/>
+
+                <separator/>
+
+                <group>
+                    <filter name="group_manager"
+                            string="Responsable"
+                            context="{'group_by': 'manager_id'}"/>
+
+                    <filter name="group_active"
+                            string="Statut"
+                            context="{'group_by': 'active'}"/>
+                </group>
+
+            </search>
+        </field>
+    </record>
+
+
+    <!-- ========================================================= -->
+    <!-- ACTION : EQUIPES DE SUPPORT                               -->
+    <!-- ========================================================= -->
+
+    <record id="action_itsm_support_team" model="ir.actions.act_window">
+        <field name="name">Équipes de support</field>
+        <field name="res_model">itsm.support.team</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="search_view_id"
+               ref="view_itsm_support_team_search"/>
+
+        <field name="help" type="html">
+            <div class="o_itsm_empty_state">
+                <h2>Structurez vos équipes IT</h2>
+                <p>
+                    Créez vos équipes de support, désignez leurs responsables
+                    et organisez les membres selon leurs responsabilités.
+                </p>
+            </div>
+        </field>
+    </record>
+
+
+    <!-- ========================================================= -->
+    <!-- NAVIGATION                                                -->
+    <!-- ========================================================= -->
+
+    <menuitem id="menu_itsm_root"
+              name="IT Service Management"
+              sequence="10"
+              groups="itsm_base.group_itsm_user"/>
+
+    <menuitem id="menu_itsm_configuration"
+              name="Configuration"
+              parent="menu_itsm_root"
+              sequence="90"
+              groups="itsm_base.group_itsm_manager"/>
+
+    <menuitem id="menu_itsm_support_team"
+              name="Équipes de support"
+              parent="menu_itsm_configuration"
+              action="action_itsm_support_team"
+              sequence="10"
+              groups="itsm_base.group_itsm_manager"/>
+
+</odoo>

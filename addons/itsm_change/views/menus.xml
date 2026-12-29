@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_itsm_root"
+              name="ITSM"
+              sequence="10"
+              web_icon="itsm_base,static/description/icon.png"/>
+
+    <menuitem id="menu_itsm_change"
+              name="Changements"
+              parent="menu_itsm_root"
+              action="action_itsm_change"
+              sequence="30"/>
+</odoo>

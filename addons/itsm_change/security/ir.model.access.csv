@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_itsm_change_user,itsm.change.user,model_itsm_change,itsm_base.group_itsm_user,1,0,0,0
+access_itsm_change_agent,itsm.change.agent,model_itsm_change,itsm_base.group_itsm_agent,1,1,1,0
+access_itsm_change_manager,itsm.change.manager,model_itsm_change,itsm_base.group_itsm_manager,1,1,1,1

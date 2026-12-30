@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_helpdesk_ticket_form_itsm_sla" model="ir.ui.view">
+        <field name="name">helpdesk.ticket.form.itsm.sla</field>
+        <field name="model">helpdesk.ticket</field>
+        <field name="inherit_id" ref="helpdesk_mgmt.ticket_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <group string="SLA" name="itsm_sla_group">
+                    <group>
+                        <field name="itsm_sla_name" readonly="1"/>
+                        <field name="itsm_sla_deadline" readonly="1"/>
+                        <field name="itsm_sla_status" readonly="1" widget="badge"
+                               decoration-success="itsm_sla_status == 'ok'"
+                               decoration-danger="itsm_sla_status == 'expired'"
+                               decoration-muted="itsm_sla_status == 'none'"/>
+                    </group>
+                    <group>
+                        <field name="ticket_sla_ids" readonly="1">
+                            <list>
+                                <field name="sla_id"/>
+                                <field name="deadline"/>
+                                <field name="state"/>
+                            </list>
+                        </field>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_helpdesk_ticket_list_itsm_sla" model="ir.ui.view">
+        <field name="name">helpdesk.ticket.list.itsm.sla</field>
+        <field name="model">helpdesk.ticket</field>
+        <field name="inherit_id" ref="helpdesk_mgmt.ticket_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="inside">
+                <field name="itsm_sla_name" optional="show"/>
+                <field name="itsm_sla_deadline" optional="show"/>
+                <field name="itsm_sla_status" optional="show" widget="badge"
+                       decoration-success="itsm_sla_status == 'ok'"
+                       decoration-danger="itsm_sla_status == 'expired'"
+                       decoration-muted="itsm_sla_status == 'none'"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

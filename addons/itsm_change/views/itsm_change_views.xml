@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_itsm_change_form" model="ir.ui.view">
+        <field name="name">itsm.change.form</field>
+        <field name="model">itsm.change</field>
+        <field name="arch" type="xml">
+            <form string="Changement">
+                <header>
+                    <button name="action_submit" string="Soumettre" type="object"
+                            class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_approve" string="Approuver" type="object"
+                            class="btn-primary" invisible="state != 'submitted'"/>
+                    <button name="action_start" string="Démarrer" type="object"
+                            class="btn-primary" invisible="state != 'approved'"/>
+                    <button name="action_done" string="Terminer" type="object"
+                            class="btn-primary" invisible="state != 'in_progress'"/>
+                    <button name="action_cancel" string="Annuler" type="object"
+                            invisible="state in ('done', 'cancelled')"/>
+                    <button name="action_reset_draft" string="Remettre en brouillon"
+                            type="object" invisible="state == 'draft'"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,submitted,approved,in_progress,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                        <h2><field name="title" placeholder="Titre du changement..."/></h2>
+                    </div>
+                    <group>
+                        <group string="Informations générales">
+                            <field name="change_type"/>
+                            <field name="risk_level"/>
+                            <field name="team_id"/>
+                            <field name="category_id"/>
+                        </group>
+                        <group string="Responsables">
+                            <field name="requested_by"/>
+                            <field name="assigned_to"/>
+                            <field name="planned_start"/>
+                            <field name="planned_end"/>
+                            <field name="actual_start"/>
+                            <field name="actual_end"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Description">
+                            <field name="description"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_itsm_change_list" model="ir.ui.view">
+        <field name="name">itsm.change.list</field>
+        <field name="model">itsm.change</field>
+        <field name="arch" type="xml">
+            <list string="Changements">
+                <field name="name"/>
+                <field name="title"/>
+                <field name="change_type"/>
+                <field name="risk_level"/>
+                <field name="team_id"/>
+                <field name="assigned_to"/>
+                <field name="state" widget="badge"
+                       decoration-info="state in ('draft', 'submitted')"
+                       decoration-warning="state == 'in_progress'"
+                       decoration-success="state == 'done'"
+                       decoration-danger="state == 'cancelled'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_itsm_change_kanban" model="ir.ui.view">
+        <field name="name">itsm.change.kanban</field>
+        <field name="model">itsm.change</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="name"/>
+                <field name="title"/>
+                <field name="change_type"/>
+                <field name="risk_level"/>
+                <field name="state"/>
+                <field name="assigned_to"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="oe_kanban_global_click">
+                            <strong class="o_kanban_record_title">
+                                <field name="name"/>
+                            </strong>
+                            <div>
+                                <field name="title"/>
+                            </div>
+                            <div>
+                                <span class="badge" t-if="record.change_type.raw_value">
+                                    <field name="change_type"/>
+                                </span>
+                                <span class="badge" t-if="record.risk_level.raw_value">
+                                    <field name="risk_level"/>
+                                </span>
+                            </div>
+                            <div t-if="record.assigned_to.raw_value">
+                                <field name="assigned_to"/>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_itsm_change_search" model="ir.ui.view">
+        <field name="name">itsm.change.search</field>
+        <field name="model">itsm.change</field>
+        <field name="arch" type="xml">
+            <search string="Rechercher un changement">
+                <filter name="filter_draft" string="Brouillon"
+                        domain="[('state','=','draft')]"/>
+                <filter name="filter_in_progress" string="En cours"
+                        domain="[('state','=','in_progress')]"/>
+                <filter name="filter_done" string="Terminé"
+                        domain="[('state','=','done')]"/>
+                <group>
+                    <filter name="group_state" string="État" context="{'group_by': 'state'}"/>
+                    <filter name="group_team" string="Équipe" context="{'group_by': 'team_id'}"/>
+                    <filter name="group_type" string="Type" context="{'group_by': 'change_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_itsm_change" model="ir.actions.act_window">
+        <field name="name">Changements</field>
+        <field name="res_model">itsm.change</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_itsm_change_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Créer un nouveau changement ITSM</p>
+        </field>
+    </record>
+</odoo>

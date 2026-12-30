@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_itsm_problem_form" model="ir.ui.view">
+        <field name="name">itsm.problem.form</field>
+        <field name="model">itsm.problem</field>
+        <field name="arch" type="xml">
+            <form string="Problème">
+                <header>
+                    <button name="action_analyze" string="Analyser" type="object"
+                            class="btn-primary" invisible="state != 'new'"/>
+                    <button name="action_resolve" string="Résoudre" type="object"
+                            class="btn-primary" invisible="state != 'analyzed'"/>
+                    <button name="action_close" string="Clôturer" type="object"
+                            class="btn-primary" invisible="state != 'resolved'"/>
+                    <button name="action_reset_new" string="Réouvrir"
+                            type="object" invisible="state == 'new'"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="new,analyzed,resolved,closed"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                        <h2><field name="title" placeholder="Titre du problème..."/></h2>
+                    </div>
+                    <group>
+                        <group string="Informations">
+                            <field name="priority"/>
+                            <field name="impact"/>
+                            <field name="team_id"/>
+                            <field name="category_id"/>
+                            <field name="assigned_to"/>
+                        </group>
+                        <group string="Dates">
+                            <field name="resolved_date"/>
+                            <field name="closed_date"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Description">
+                            <field name="description"/>
+                        </page>
+                        <page string="Tickets liés">
+                            <field name="ticket_ids"/>
+                        </page>
+                        <page string="Analyse">
+                            <group>
+                                <field name="root_cause"/>
+                                <field name="workaround"/>
+                                <field name="permanent_fix"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_itsm_problem_list" model="ir.ui.view">
+        <field name="name">itsm.problem.list</field>
+        <field name="model">itsm.problem</field>
+        <field name="arch" type="xml">
+            <list string="Problèmes">
+                <field name="name"/>
+                <field name="title"/>
+                <field name="priority"/>
+                <field name="impact"/>
+                <field name="team_id"/>
+                <field name="assigned_to"/>
+                <field name="state" widget="badge"
+                       decoration-info="state in ('new', 'analyzed')"
+                       decoration-success="state == 'resolved'"
+                       decoration-muted="state == 'closed'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_itsm_problem_search" model="ir.ui.view">
+        <field name="name">itsm.problem.search</field>
+        <field name="model">itsm.problem</field>
+        <field name="arch" type="xml">
+            <search string="Rechercher un problème">
+                <filter name="filter_new" string="Nouveau"
+                        domain="[('state','=','new')]"/>
+                <filter name="filter_analyzed" string="Analysé"
+                        domain="[('state','=','analyzed')]"/>
+                <filter name="filter_resolved" string="Résolu"
+                        domain="[('state','=','resolved')]"/>
+                <filter name="filter_closed" string="Clôturé"
+                        domain="[('state','=','closed')]"/>
+                <group>
+                    <filter name="group_state" string="État" context="{'group_by': 'state'}"/>
+                    <filter name="group_team" string="Équipe" context="{'group_by': 'team_id'}"/>
+                    <filter name="group_priority" string="Priorité" context="{'group_by': 'priority'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_itsm_problem" model="ir.actions.act_window">
+        <field name="name">Problèmes</field>
+        <field name="res_model">itsm.problem</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_itsm_problem_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Créer un nouveau problème ITSM</p>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_itsm_problem"
+              name="Problèmes"
+              parent="itsm_change.menu_itsm_root"
+              action="action_itsm_problem"
+              sequence="40"/>
+</odoo>
